@@ -14,6 +14,8 @@ FAMILY_TO_YAML = {
     "yolo11-obb": "yolo11-obb.yaml",               # official YOLO11 OBB architecture YAML
     "yolo12": "yolo12.yaml",                       # official YOLO12 HBB architecture YAML
     "yolo12-obb": "yolo12-obb.yaml",               # official YOLO12 OBB architecture YAML
+    "yolo26": "yolo26.yaml",               # official YOLO12 OBB architecture YAML
+    "yolo26-obb": "yolo26-obb.yaml",               # official YOLO12 OBB architecture YAML
 }
 
 FAMILY_TO_WEIGHTS = {
@@ -23,6 +25,8 @@ FAMILY_TO_WEIGHTS = {
     "yolo11-obb": "yolo11n-obb.pt",               # default pretrained YOLO11 nano OBB weights
     "yolo12": "yolo12n.pt",                       # default pretrained YOLO12 nano weights
     # NOTE: no official "yolo12n-obb.pt", so special-cased fallback logic is used below.
+    "yolo26": "yolo26.pt",               # official YOLO12 OBB architecture YAML
+    "yolo26-obb": "yolo26-obb.pt",               # official YOLO12 OBB architecture YAML
 }
 
 # --------- MODEL NAME NORMALIZATION ---------
@@ -128,6 +132,9 @@ def ensure_yolo_yaml(yolo_yaml_path: Path, model_type: str) -> Optional[Path]:
         "yolo11-obb": "https://raw.githubusercontent.com/ultralytics/ultralytics/main/ultralytics/cfg/models/11/yolo11-obb.yaml",
         "yolo12": "https://raw.githubusercontent.com/ultralytics/ultralytics/main/ultralytics/cfg/models/12/yolo12.yaml",
         "yolo12-obb": "https://raw.githubusercontent.com/ultralytics/ultralytics/main/ultralytics/cfg/models/12/yolo12-obb.yaml",
+       "yolo26": "https://raw.githubusercontent.com/ultralytics/ultralytics/main/ultralytics/cfg/models/26/yolo26.yaml",
+        "yolo26-obb": "https://raw.githubusercontent.com/ultralytics/ultralytics/main/ultralytics/cfg/models/26/yolo26-obb.yaml"
+
     }                                                   # official upstream YAML download locations keyed by normalized family
 
     print(fmt_info(f"Model architecture YAML not found, downloading '{family}' → {yolo_yaml_path}"))
@@ -194,6 +201,16 @@ def ensure_weights(yolo_weights_path: Path, model_type: str) -> Optional[Path]:
         "yolo12m.pt": "https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo12m.pt",
         "yolo12l.pt": "https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo12l.pt",
         "yolo12x.pt": "https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo12x.pt",
+        "yolo26n.pt": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26n.pt",
+        "yolo26s.pt": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26s.pt",
+        "yolo26m.pt": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26m.pt",
+        "yolo26l.pt": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26l.pt",
+        "yolo26x.pt": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26x.pt",
+        "yolo26n-obb.pt": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26n-obb.pt",
+        "yolo26s-obb.pt": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26s-obb.pt",
+        "yolo26m-obb.pt": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26m-obb.pt",
+        "yolo26l-obb.pt": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26l-obb.pt",
+        "yolo26x-obb.pt": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26x-obb.pt",
     }                                                   # official pretrained weight URLs keyed by full weight filename
 
     if correct_name not in weight_urls:
